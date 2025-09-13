@@ -1,11 +1,16 @@
-[gd_scene load_steps=9 format=3 uid="uid://bel3lwsvc2uc3"]
+[gd_scene load_steps=14 format=3 uid="uid://bel3lwsvc2uc3"]
 
 [ext_resource type="PackedScene" uid="uid://s7enbp56f256" path="res://components/paddles/basic_paddle.tscn" id="1_xxpg5"]
+[ext_resource type="Texture2D" uid="uid://1fcfep77mg20" path="res://assets/textures/spaces/galaxy_space.png" id="2_4c57u"]
 [ext_resource type="PackedScene" uid="uid://cg1m4evi8c35o" path="res://components/other/spawner.tscn" id="3_spct4"]
 [ext_resource type="PackedScene" uid="uid://bn368pidqsqgs" path="res://rules_goals/game_logic.tscn" id="3_umelw"]
 [ext_resource type="PackedScene" uid="uid://bis7afjjuwypq" path="res://hud.tscn" id="4_4868o"]
+[ext_resource type="Texture2D" uid="uid://c8wejgv22ayr8" path="res://assets/textures/paddles/basic_paddle_3.png" id="4_kek77"]
 [ext_resource type="PackedScene" uid="uid://cg8ibi18um3vg" path="res://spaces/basic_space.tscn" id="4_nvjpm"]
 [ext_resource type="PackedScene" uid="uid://c7l70grmkauij" path="res://components/balls/basic_ball.tscn" id="4_rffv2"]
+[ext_resource type="Texture2D" uid="uid://dfat1vqu2nrxw" path="res://assets/textures/balls/basic_ball_5.png" id="5_272bh"]
+[ext_resource type="PackedScene" uid="uid://bg8qfa6xrifm1" path="res://components/other/asteroid.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://by7bpdpur84xu" path="res://components/other/vortex.tscn" id="11_efxa6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_guyqd"]
 size = Vector2(10, 1080)
@@ -16,15 +21,18 @@ size = Vector2(10, 1080)
 metadata/_edit_vertical_guides_ = [-933.0]
 
 [node name="BasicSpace" parent="." instance=ExtResource("4_nvjpm")]
+background_texture = ExtResource("2_4c57u")
 
 [node name="BasicPaddleLeft" parent="." instance=ExtResource("1_xxpg5")]
 position = Vector2(64, 512)
-tint = Color(0.511023, 0.361749, 0.971889, 1)
+speed = 1500.0
+texture = ExtResource("4_kek77")
 
 [node name="BasicPaddleRight" parent="." instance=ExtResource("1_xxpg5")]
 position = Vector2(1856, 512)
 player = 1
-tint = Color(0.511023, 0.361749, 0.971889, 1)
+speed = 1500.0
+texture = ExtResource("4_kek77")
 
 [node name="BallSpawner" parent="." groups=["ball spawners"] instance=ExtResource("3_spct4")]
 position = Vector2(967, 531)
@@ -32,10 +40,31 @@ spawn_area = SubResource("RectangleShape2D_guyqd")
 life_time = 0.0
 
 [node name="BasicBall" parent="BallSpawner" instance=ExtResource("4_rffv2")]
-linear_velocity = Vector2(353.553, 353.553)
-tint = Color(0.509804, 0.360784, 0.972549, 1)
+linear_velocity = Vector2(866.025, 500)
+initial_speed = 1000.0
+initial_direction = 0.523599
+size = 0.5
+texture = ExtResource("5_272bh")
 
 [node name="GameLogic" parent="." instance=ExtResource("3_umelw")]
 
 [node name="HUD" parent="." instance=ExtResource("4_4868o")]
 font = SubResource("SystemFont_24cl0")
+
+[node name="Asteroid" parent="." instance=ExtResource("10_4c57u")]
+position = Vector2(683, 359)
+
+[node name="Asteroid2" parent="." instance=ExtResource("10_4c57u")]
+position = Vector2(1387, 330)
+
+[node name="Vortex" parent="." instance=ExtResource("11_efxa6")]
+position = Vector2(558, 241)
+
+[node name="Vortex2" parent="." instance=ExtResource("11_efxa6")]
+position = Vector2(1501, 238)
+
+[node name="Vortex3" parent="." instance=ExtResource("11_efxa6")]
+position = Vector2(977, 850)
+
+[node name="Asteroid3" parent="." instance=ExtResource("10_4c57u")]
+position = Vector2(904, 835)
